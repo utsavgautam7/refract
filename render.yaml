@@ -3,6 +3,8 @@ services:
     name: refract-api
     runtime: node
     plan: free
+    domains:
+      - api.refractgen.tech
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start

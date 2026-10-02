@@ -23,7 +23,7 @@ const app = express();
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
-app.use(cors({ origin: config.clientOrigin, credentials: true }));
+app.use(cors({ origin: config.clientOrigin.split(","), credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/api/health", (_req, res) => {
