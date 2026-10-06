@@ -5,6 +5,7 @@ services:
     plan: free
     domains:
       - api.refractgen.tech
+      - api.secur-ai.tech
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start
@@ -34,5 +35,3 @@ services:
         sync: false
       - key: FAL_VIDEO_MODEL
         value: fal-ai/wan-25-preview/text-to-video
-      - key: VIDEO_CREDIT_COST
-        value: "10"
