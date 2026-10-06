@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DocBody, PageHero, PageShell, type DocSection } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Security | Refract",
-  description: "How Refract protects your account and content, and how to report a vulnerability.",
+  title: "Security | SecurAI",
+  description: "How SecurAI protects your account and content, and how to report a vulnerability.",
 };
 
 const highlights = [

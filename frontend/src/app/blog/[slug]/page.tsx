@@ -17,9 +17,9 @@ export const dynamicParams = false;
 
 export function generateMetadata({ params }: Props): Metadata {
   const post = getPost(params.slug);
-  if (!post) return { title: "Post not found | Refract" };
+  if (!post) return { title: "Post not found | SecurAI" };
   return {
-    title: `${post.title} | Refract`,
+    title: `${post.title} | SecurAI`,
     description: post.excerpt,
     openGraph: { title: post.title, description: post.excerpt, type: "article" },
   };

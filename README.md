@@ -1,6 +1,6 @@
-# Refract
+# SecurAI
 
-One idea, every channel. Refract is an AI content repurposing SaaS. Paste a
+One idea, every channel. SecurAI, a product of Secur AI Pvt. Ltd., is an AI content repurposing SaaS. Paste a
 blog post, transcript, or rough idea, pick a target channel and tone, and get
 publish ready copy for Twitter and X threads, LinkedIn posts, newsletters, blog
 intros, YouTube descriptions, and Instagram captions, powered by

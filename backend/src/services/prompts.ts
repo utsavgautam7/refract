@@ -1,7 +1,7 @@
 import { CHANNEL_LABELS, type Channel, type Tone } from "../types.js";
 
 /**
- * Prompt engineering for Refract.
+ * Prompt engineering for SecurAI.
  *
  * The goal is output that reads like it was written by a skilled human
  * marketer, not a generic AI. That means: specific hooks, concrete language,
@@ -9,7 +9,7 @@ import { CHANNEL_LABELS, type Channel, type Tone } from "../types.js";
  * low-effort AI writing (emoji spam, em-dashes, hedging, cliches).
  */
 
-export const SYSTEM_PROMPT = `You are Refract, a senior content strategist and copywriter who has written high-performing posts for hundreds of brands.
+export const SYSTEM_PROMPT = `You are SecurAI, a senior content strategist and copywriter who has written high-performing posts for hundreds of brands.
 
 Your job is to repurpose a single piece of source material into copy that is native to a specific platform and written in a specific tone.
 

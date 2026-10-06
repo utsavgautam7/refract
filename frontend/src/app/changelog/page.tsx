@@ -3,8 +3,8 @@ import { PageHero, PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Changelog | Refract",
-  description: "New features and improvements to Refract.",
+  title: "Changelog | SecurAI",
+  description: "New features and improvements to SecurAI.",
 };
 
 const releases = [
@@ -45,7 +45,7 @@ const releases = [
   {
     version: "1.0",
     date: "September 28, 2026",
-    title: "Refract launches",
+    title: "Initial launch",
     items: [
       "Repurpose one source into X threads, LinkedIn posts, newsletters, blog intros, YouTube descriptions, and Instagram captions.",
       "Five tones: professional, casual, witty, inspirational, and bold.",

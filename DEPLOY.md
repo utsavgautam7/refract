@@ -1,4 +1,4 @@
-# Deploying Refract
+# Deploying SecurAI
 
 The app is two services: an Express API (deploy to Render) and a Next.js
 frontend (deploy to Vercel). They connect through two environment variables.
@@ -8,9 +8,9 @@ frontend (deploy to Vercel). They connect through two environment variables.
 ```bash
 git init
 git add .
-git commit -m "Refract production build"
+git commit -m "SecurAI production build"
 git branch -M main
-git remote add origin https://github.com/<you>/refract.git
+git remote add origin https://github.com/<you>/<repo>.git
 git push -u origin main
 ```
 
@@ -27,17 +27,17 @@ Never commit real keys. Set them in the Render and Vercel dashboards instead.
    - `DATABASE_URL` (Neon connection string)
    - `GROQ_API_KEYS` (comma separated pool)
    - `GOOGLE_CLIENT_ID` (optional)
-   - `CLIENT_ORIGIN` (your Vercel URL, for example `https://refract.vercel.app`)
+   - `CLIENT_ORIGIN` (`https://secur-ai.tech`)
 3. `JWT_SECRET` is generated automatically. Deploy.
 
-Your API will be live at `https://refract-api.onrender.com`. Verify with
-`/api/health`.
+Once the custom domain is connected, your API will be live at
+`https://api.secur-ai.tech`. Verify with `/api/health`.
 
 ## 3. Deploy the frontend to Vercel
 
 1. Import the repository in Vercel and set the project root to `frontend`.
 2. Add an environment variable `NEXT_PUBLIC_API_URL` set to your Render API URL,
-   for example `https://refract-api.onrender.com`.
+   for example `https://api.secur-ai.tech`.
 3. Deploy.
 
 ## 4. Connect the two

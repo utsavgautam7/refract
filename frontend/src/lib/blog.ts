@@ -58,7 +58,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Batch the work" },
       {
         type: "p",
-        text: "Do all the reshaping in one sitting while the idea is fresh. With Refract that means pasting the source once, switching between tools, and saving the versions you like to favorites. Then schedule them across the week. One focused hour replaces five scattered ones.",
+        text: "Do all the reshaping in one sitting while the idea is fresh. With SecurAI that means pasting the source once, switching between tools, and saving the versions you like to favorites. Then schedule them across the week. One focused hour replaces five scattered ones.",
       },
       {
         type: "quote",
@@ -104,7 +104,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Match the hook to the platform" },
       {
         type: "p",
-        text: "On LinkedIn the hook must work in the preview before the see more cut. On X it must stand alone as a single post. In a short video it has to be spoken in under two seconds while something interesting happens on screen. The Video Hook Ideas tool in Refract generates ten openers at once, each using a different pattern, so you can pick the one that fits.",
+        text: "On LinkedIn the hook must work in the preview before the see more cut. On X it must stand alone as a single post. In a short video it has to be spoken in under two seconds while something interesting happens on screen. The Video Hook Ideas tool in SecurAI generates ten openers at once, each using a different pattern, so you can pick the one that fits.",
       },
       { type: "h2", text: "Test more than one" },
       {
@@ -155,7 +155,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Let the tools carry the rules" },
       {
         type: "p",
-        text: "Remembering every platform's rules is exactly the kind of repetitive work software should do. Each Refract tool has these rules built into its instructions, so you can focus on the idea and let the format take care of itself.",
+        text: "Remembering every platform's rules is exactly the kind of repetitive work software should do. Each SecurAI tool has these rules built into its instructions, so you can focus on the idea and let the format take care of itself.",
       },
     ],
   },

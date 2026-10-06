@@ -1,29 +1,22 @@
 import type { SVGProps } from "react";
 
-/**
- * Refract brand mark: an R whose leg splits into three rays, the way a prism
- * splits one beam of light. One idea in, every channel out.
- */
 export function LogoMark({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true" {...props}>
       <defs>
-        <linearGradient id="refract-mark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <linearGradient id="securai-mark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
           <stop stopColor="#7b68ee" />
           <stop offset="1" stopColor="#4535a3" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill="url(#refract-mark)" />
+      <rect width="32" height="32" rx="9" fill="url(#securai-mark)" />
       <path
-        d="M10.5 24V8h5.3a4.35 4.35 0 0 1 0 8.7h-5.3"
+        d="M22.5 10.5C21 8.7 18.9 8 16.2 8c-3.5 0-5.8 1.6-5.8 4.1 0 2.1 1.6 3.3 5.5 4.1 4 .8 5.7 2 5.7 4.4 0 2.7-2.4 4.4-6 4.4-2.8 0-5.2-1-6.7-2.9"
         stroke="#fff"
-        strokeWidth="2.6"
+        strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M15 16.7 20.4 24" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M15 16.7 24.2 21.6" stroke="#fff" strokeOpacity="0.75" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M15 16.7 25.4 17.4" stroke="#fff" strokeOpacity="0.5" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -35,7 +28,7 @@ export function Logo({ className = "", dark = false }: { className?: string; dar
       <span
         className={`text-[19px] font-extrabold tracking-[-0.03em] ${dark ? "text-white" : "text-ink-900"}`}
       >
-        Refract
+        SecurAI
       </span>
     </span>
   );

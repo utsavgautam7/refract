@@ -4,8 +4,8 @@ import { PageHero, PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "About | Refract",
-  description: "Why we built Refract and the principles behind it.",
+  title: "About | SecurAI",
+  description: "Why we built SecurAI and the principles behind it.",
 };
 
 const principles = [
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Good ideas deserve more than one post."
-        lead="Refract exists because most great content gets published once and forgotten. We make it easy to take one idea and give it a life on every channel."
+        lead="SecurAI exists because most great content gets published once and forgotten. We make it easy to take one idea and give it a life on every channel."
       />
 
       <section className="pb-20">
@@ -41,13 +41,20 @@ export default function AboutPage() {
           <Reveal className="card prose-cf mx-auto max-w-3xl p-8 sm:p-12">
             <h2>Why we built it</h2>
             <p>
+              SecurAI, built by Secur AI Pvt. Ltd., helps creators, marketers, and small teams
+              turn one idea into content for every channel. Start with an article, transcript,
+              or rough notes, then choose the format and tone you need. The platform creates
+              drafts for X, LinkedIn, newsletters, YouTube, Instagram, email, and more, so you
+              can spend less time rewriting and more time sharing your work.
+            </p>
+            <p>
               Writing the first version of an idea is the hard, valuable part. Rewriting it for
               five different platforms is repetitive work that eats the time you would rather
               spend on the next idea. So most people skip it, and their best thinking reaches a
               fraction of the audience it could.
             </p>
             <p>
-              Refract takes that second part off your plate. Paste an article, a transcript,
+              SecurAI takes that second part off your plate. Paste an article, a transcript,
               or a couple of sentences, and get a YouTube script, an X thread, a LinkedIn post, a
               newsletter section, or a cold email that already fits the platform. With the AI
               video generator you can turn the same idea into a short clip for Shorts, Reels, and

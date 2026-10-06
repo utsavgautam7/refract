@@ -30,12 +30,12 @@ const steps = [
 
 const faqs = [
   {
-    q: "What can Refract write?",
+    q: "What can SecurAI write?",
     a: "Thirteen formats across four groups. Video: YouTube scripts, Shorts and Reels scripts, video hook ideas, and YouTube descriptions. Social: X threads, LinkedIn posts, and Instagram captions. Writing: newsletter sections, blog outlines, and blog intros. Marketing: cold emails, ad copy, and product descriptions.",
   },
   {
     q: "How does the AI video generator work?",
-    a: "Describe a scene in a few words. Refract can expand it into a detailed cinematic prompt, then renders a 4, 6, or 8 second clip with sound, vertical or landscape. A 4 second clip uses 8 credits. Free accounts can make 1 AI video. If a render fails, the credits and the video allowance are returned automatically.",
+    a: "Describe a scene in a few words. SecurAI can expand it into a detailed cinematic prompt, then renders a 4, 6, or 8 second clip with sound, vertical or landscape. A 4 second clip uses 8 credits. Free accounts can make 1 AI video. If a render fails, the credits and the video allowance are returned automatically.",
   },
   {
     q: "Is it really free?",
@@ -189,7 +189,7 @@ export default function HomePage() {
               </h2>
               <p className="mt-5 text-base leading-relaxed text-ink-300 sm:text-lg">
                 Describe a scene and get a short AI generated clip for Shorts, Reels, and TikTok.
-                Refract writes the cinematic prompt for you, then renders the video.
+                SecurAI writes the cinematic prompt for you, then renders the video.
               </p>
               <ul className="mt-8 space-y-4">
                 {[

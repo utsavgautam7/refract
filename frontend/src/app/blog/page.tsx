@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { POSTS, formatDate } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog | Refract",
+  title: "Blog | SecurAI",
   description: "Practical guides on repurposing content, writing better hooks, and publishing across platforms.",
 };
 

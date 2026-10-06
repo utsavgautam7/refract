@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { DocBody, PageHero, PageShell, type DocSection } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Refract",
-  description: "What data Refract collects, why, and the choices you have.",
+  title: "Privacy Policy | SecurAI",
+  description: "What data SecurAI collects, why, and the choices you have.",
 };
 
 const sections: DocSection[] = [
@@ -49,7 +49,7 @@ const sections: DocSection[] = [
   {
     heading: "Cookies and local storage",
     paragraphs: [
-      "Refract does not use advertising or analytics cookies. After you sign in, a session token is stored in your browser's local storage so you stay logged in. It is removed when you log out. On the login and signup pages, the Google sign in button is loaded from Google, which may set its own cookies under Google's privacy policy.",
+      "SecurAI does not use advertising or analytics cookies. After you sign in, a session token is stored in your browser's local storage so you stay logged in. It is removed when you log out. On the login and signup pages, the Google sign in button is loaded from Google, which may set its own cookies under Google's privacy policy.",
     ],
   },
   {
@@ -73,7 +73,7 @@ const sections: DocSection[] = [
   {
     heading: "Children",
     paragraphs: [
-      "Refract is not intended for anyone under 16, and we do not knowingly collect data from children. If you believe a child has created an account, contact us and we will delete it.",
+      "SecurAI is not intended for anyone under 16, and we do not knowingly collect data from children. If you believe a child has created an account, contact us and we will delete it.",
     ],
   },
   {
@@ -84,14 +84,14 @@ const sections: DocSection[] = [
   },
   {
     heading: "Contact",
-    paragraphs: ["Privacy questions and requests can be sent through the contact page at /contact."],
+    paragraphs: ["Privacy questions and requests can be sent to info@secur-ai.tech or through the contact page at /contact."],
   },
 ];
 
 export default function PrivacyPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Legal" title="Privacy Policy" meta="Last updated September 28, 2026" />
+      <PageHero eyebrow="Legal" title="Privacy Policy" meta="Last updated October 6, 2026" />
       <DocBody sections={sections} />
     </PageShell>
   );

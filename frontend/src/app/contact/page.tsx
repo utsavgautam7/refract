@@ -4,11 +4,16 @@ import { ContactForm } from "@/components/ContactForm";
 import { PageHero, PageShell } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Contact | Refract",
+  title: "Contact | SecurAI",
   description: "Questions, feedback, or a security report. Send us a message.",
 };
 
 const notes = [
+  {
+    title: "Email us directly",
+    body: "For questions, support, or partnership inquiries.",
+    link: { href: "mailto:info@secur-ai.tech", label: "info@secur-ai.tech" },
+  },
   {
     title: "Account help",
     body: "Include the email you signed up with so we can find your account quickly.",

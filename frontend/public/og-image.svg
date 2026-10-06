@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#fafaff"/><stop offset="1" stop-color="#e9e6ff"/></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="76" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#7b68ee"/><stop offset="1" stop-color="#4535a3"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d6d0ff"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <g transform="translate(96 120)">
+    <rect width="76" height="76" rx="22" fill="url(#mark)"/>
+    <path d="M53.4 24.9C49.9 20.6 44.9 19 38.5 19c-8.3 0-13.8 3.8-13.8 9.7 0 5 3.8 7.8 13.1 9.7 9.5 1.9 13.5 4.7 13.5 10.5 0 6.4-5.7 10.5-14.3 10.5-6.7 0-12.4-2.4-15.9-6.9" stroke="white" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="96" y="57" font-family="DejaVu Sans, sans-serif" font-size="48" font-weight="bold" fill="#15151f">SecurAI</text>
+  </g>
+  <text x="96" y="337" font-family="DejaVu Sans, sans-serif" font-size="84" font-weight="bold" fill="#15151f">One idea.</text>
+  <text x="96" y="426" font-family="DejaVu Sans, sans-serif" font-size="84" font-weight="bold" fill="#614ed9">Every channel.</text>
+  <text x="96" y="492" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#6b6b86">Scripts, posts, emails, and AI video from a single idea.</text>
+</svg>

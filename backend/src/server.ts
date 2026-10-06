@@ -84,7 +84,7 @@ async function start() {
   }
 
   app.listen(config.port, () => {
-    console.log(`Refract API running on http://localhost:${config.port}`);
+    console.log(`SecurAI API running on http://localhost:${config.port}`);
     console.log(`Groq configured: ${isGroqConfigured() ? "yes" : "no (demo mode)"}`);
     console.log(`Neon DB configured: ${isDatabaseConfigured() ? "yes" : "no"}`);
     console.log(`Google login configured: ${isGoogleConfigured() ? "yes" : "no"}`);

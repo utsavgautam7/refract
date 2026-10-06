@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import { DocBody, PageHero, PageShell, type DocSection } from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Refract",
-  description: "The terms that govern your use of Refract.",
+  title: "Terms of Service | SecurAI",
+  description: "The terms that govern your use of SecurAI.",
 };
 
 const sections: DocSection[] = [
   {
     heading: "Agreement",
     paragraphs: [
-      "These Terms of Service govern your use of the Refract website, dashboard, and API (the Service). By creating an account or using the Service you agree to these terms. If you do not agree, do not use the Service.",
+      "These Terms of Service govern your use of the SecurAI website, dashboard, and API (the Service), operated by Secur AI Pvt. Ltd. By creating an account or using the Service you agree to these terms. If you do not agree, do not use the Service.",
     ],
   },
   {
     heading: "The Service",
     paragraphs: [
-      "Refract uses AI models to turn source material you provide into written content for different platforms, and to generate short videos from text prompts. Features may change as we improve the product. We will describe notable changes on the changelog.",
+      "SecurAI uses AI models to turn source material you provide into written content for different platforms, and to generate short videos from text prompts. Features may change as we improve the product. We will describe notable changes on the changelog.",
     ],
   },
   {
@@ -64,7 +64,7 @@ const sections: DocSection[] = [
   {
     heading: "Trademarks",
     paragraphs: [
-      "Refract and its logo belong to us. Platform names and logos shown on the site, such as YouTube, TikTok, Instagram, X, LinkedIn, and others, are trademarks of their respective owners. They are used only to describe the platforms our tools write for. Refract is not affiliated with or endorsed by those companies.",
+      "SecurAI and its logo belong to Secur AI Pvt. Ltd. Platform names and logos shown on the site, such as YouTube, TikTok, Instagram, X, LinkedIn, and others, are trademarks of their respective owners. They are used only to describe the platforms our tools write for. SecurAI is not affiliated with or endorsed by those companies.",
     ],
   },
   {
@@ -82,7 +82,7 @@ const sections: DocSection[] = [
   {
     heading: "Limitation of liability",
     paragraphs: [
-      "To the fullest extent permitted by law, Refract is not liable for any indirect, incidental, or consequential damages, or for lost profits or data, arising from your use of the Service. Our total liability for any claim is limited to the amount you paid us in the 12 months before the claim, which for Free plan users is zero.",
+      "To the fullest extent permitted by law, SecurAI is not liable for any indirect, incidental, or consequential damages, or for lost profits or data, arising from your use of the Service. Our total liability for any claim is limited to the amount you paid us in the 12 months before the claim, which for Free plan users is zero.",
     ],
   },
   {
@@ -93,14 +93,14 @@ const sections: DocSection[] = [
   },
   {
     heading: "Contact",
-    paragraphs: ["Questions about these terms can be sent through the contact page at /contact."],
+    paragraphs: ["Questions about these terms can be sent to info@secur-ai.tech or through the contact page at /contact."],
   },
 ];
 
 export default function TermsPage() {
   return (
     <PageShell>
-      <PageHero eyebrow="Legal" title="Terms of Service" meta="Last updated September 28, 2026" />
+      <PageHero eyebrow="Legal" title="Terms of Service" meta="Last updated October 6, 2026" />
       <DocBody sections={sections} />
     </PageShell>
   );

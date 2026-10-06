@@ -9,29 +9,27 @@ const font = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-// Set NEXT_PUBLIC_SITE_URL to your real domain in production so share links
-// and Open Graph images resolve correctly.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = "https://secur-ai.tech";
 
 const description =
-  "Refract turns one idea into YouTube scripts, X threads, LinkedIn posts, newsletters, cold emails, ad copy, and short AI videos. Write once, publish everywhere.";
+  "SecurAI turns one idea into YouTube scripts, X threads, LinkedIn posts, newsletters, cold emails, ad copy, and short AI videos. Write once, publish everywhere.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Refract | One idea, every channel",
+  title: "SecurAI | One idea, every channel",
   description,
-  applicationName: "Refract",
+  applicationName: "SecurAI",
   keywords: ["AI content", "content repurposing", "YouTube script", "AI video", "social media", "SaaS"],
   openGraph: {
-    title: "Refract | One idea, every channel",
+    title: "SecurAI | One idea, every channel",
     description,
-    siteName: "Refract",
+    siteName: "SecurAI",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Refract. One idea. Every channel." }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SecurAI. One idea. Every channel." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Refract | One idea, every channel",
+    title: "SecurAI | One idea, every channel",
     description,
     images: ["/og-image.png"],
   },

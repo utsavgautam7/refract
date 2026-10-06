@@ -15,7 +15,7 @@ export function AuthShell({ title, subtitle, children, footer }: Props) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col px-6 py-8 sm:px-12">
-        <Link href="/" aria-label="Refract home" className="w-fit">
+        <Link href="/" aria-label="SecurAI home" className="w-fit">
           <Logo />
         </Link>
         <div className="flex flex-1 items-center justify-center py-12">

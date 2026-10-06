@@ -4,7 +4,6 @@ services:
     runtime: node
     plan: free
     domains:
-      - api.refractgen.tech
       - api.secur-ai.tech
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run build

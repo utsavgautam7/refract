@@ -67,9 +67,9 @@ export function Footer() {
       </div>
       <div className="border-t border-ink-100">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright {new Date().getFullYear()} Refract. All rights reserved.</p>
+          <p>Copyright {new Date().getFullYear()} Secur AI Pvt. Ltd. All rights reserved.</p>
           <p>
-            Platform names and logos are trademarks of their owners. Refract is not
+            Platform names and logos are trademarks of their owners. SecurAI is not
             affiliated with them.
           </p>
         </div>

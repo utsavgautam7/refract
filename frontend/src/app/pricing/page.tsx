@@ -4,7 +4,7 @@ import { PageHero, PageShell } from "@/components/PageShell";
 import { PricingCards } from "@/components/PricingCards";
 
 export const metadata: Metadata = {
-  title: "Pricing | Refract",
+  title: "Pricing | SecurAI",
   description: "Start free with every tool included. Paid plans with higher limits are coming soon.",
 };
 

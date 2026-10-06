@@ -1,7 +1,7 @@
 {
-  "name": "refract-backend",
+  "name": "securai-backend",
   "version": "1.0.0",
-  "description": "Refract API, AI content repurposing SaaS backend",
+  "description": "SecurAI content repurposing API",
   "main": "dist/server.js",
   "type": "module",
   "scripts": {

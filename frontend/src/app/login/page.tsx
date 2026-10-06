@@ -47,7 +47,7 @@ export default function LoginPage() {
       subtitle="Log in to keep creating."
       footer={
         <>
-          New to Refract?{" "}
+          New to SecurAI?{" "}
           <Link href="/register" className="font-semibold text-purple-700 hover:text-purple-800">
             Create a free account
           </Link>

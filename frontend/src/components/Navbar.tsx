@@ -38,7 +38,7 @@ export function Navbar() {
             : "border-transparent bg-transparent"
         }`}
       >
-        <Link href="/" aria-label="Refract home" className="shrink-0">
+        <Link href="/" aria-label="SecurAI home" className="shrink-0">
           <Logo />
         </Link>
 
