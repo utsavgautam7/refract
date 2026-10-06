@@ -35,3 +35,5 @@ services:
         sync: false
       - key: FAL_VIDEO_MODEL
         value: fal-ai/wan-25-preview/text-to-video
+      - key: VIDEO_CREDIT_COST
+        value: "10"
