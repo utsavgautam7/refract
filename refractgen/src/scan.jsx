@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FolderOpen, Braces, Play, FileCode2 } from 'lucide-react'
+import { GitBranch, FolderOpen, Braces, Play, FileCode2 } from 'lucide-react'
 import {
   sampleFiles,
   limits,
@@ -8,7 +8,14 @@ import {
 } from '../shared/scanner.mjs'
 import { ErrorBox } from './ui.jsx'
 
-export function ScanForm({ onScan, initial = 'folder' }) {
+import { GitHubForm } from './github.jsx'
+
+export function ScanForm({
+  onScan,
+  initial = 'github',
+  previous,
+  save = false,
+}) {
   const [tab, setTab] = useState(initial),
     [files, setFiles] = useState([]),
     [file, setFile] = useState('src/config.ts'),
@@ -55,16 +62,18 @@ export function ScanForm({ onScan, initial = 'folder' }) {
     }
   }
   const tabs = [
+    ['github', GitBranch, 'GitHub'],
     ['folder', FolderOpen, 'Local folder'],
     ['paste', Braces, 'Paste code'],
     ['sample', FileCode2, 'Sample files'],
   ]
   return (
-    <form className="scanform" onSubmit={submit}>
+    <div className="scanform">
       <div className="tabs">
         {tabs.map(([id, Icon, name]) => (
           <button
             type="button"
+            disabled={busy}
             aria-pressed={tab === id}
             key={id}
             className={tab === id ? 'active' : ''}
@@ -78,58 +87,66 @@ export function ScanForm({ onScan, initial = 'folder' }) {
           </button>
         ))}
       </div>
-      {tab === 'sample' ? (
-        <div className="sampleinput">
-          <p>Scan three example TypeScript files with the built-in rules.</p>
-          <div className="chips">
-            {sampleFiles.map((f) => (
-              <code key={f.path}>{f.path}</code>
-            ))}
-          </div>
-        </div>
-      ) : tab === 'paste' ? (
-        <>
-          <label>
-            File path
-            <input
-              required
-              value={file}
-              onChange={(e) => setFile(e.target.value)}
-            />
-          </label>
-          <label>
-            Source code
-            <textarea
-              required
-              spellCheck="false"
-              rows="6"
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-            />
-          </label>
-        </>
+      {tab === 'github' ? (
+        <GitHubForm onScan={onScan} previous={previous} save={save} />
       ) : (
-        <>
-          <label>
-            Repository folder
-            <input
-              type="file"
-              webkitdirectory=""
-              multiple
-              onChange={(e) => setFiles(Array.from(e.target.files || []))}
-            />
-          </label>
-          <p className="muted">
-            Choose an authorized checkout. Build outputs and dependency folders
-            are skipped. Source stays on this device.
-          </p>
-        </>
+        <form onSubmit={submit}>
+          {tab === 'sample' ? (
+            <div className="sampleinput">
+              <p>
+                Scan three example TypeScript files with the built-in rules.
+              </p>
+              <div className="chips">
+                {sampleFiles.map((f) => (
+                  <code key={f.path}>{f.path}</code>
+                ))}
+              </div>
+            </div>
+          ) : tab === 'paste' ? (
+            <>
+              <label>
+                File path
+                <input
+                  required
+                  value={file}
+                  onChange={(e) => setFile(e.target.value)}
+                />
+              </label>
+              <label>
+                Source code
+                <textarea
+                  required
+                  spellCheck="false"
+                  rows="6"
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <label>
+                Repository folder
+                <input
+                  type="file"
+                  webkitdirectory=""
+                  multiple
+                  onChange={(e) => setFiles(Array.from(e.target.files || []))}
+                />
+              </label>
+              <p className="muted">
+                Choose an authorized checkout. Build outputs and dependency
+                folders are skipped. Source stays on this device.
+              </p>
+            </>
+          )}
+          <ErrorBox message={err} />
+          <button disabled={busy} className="btn gold">
+            <Play size={15} />
+            {busy ? 'Scanning…' : 'Run scan'}
+          </button>
+        </form>
       )}
-      <ErrorBox message={err} />
-      <button disabled={busy} className="btn gold">
-        <Play size={15} />
-        {busy ? 'Scanning…' : 'Run scan'}
-      </button>
-    </form>
+    </div>
   )
 }

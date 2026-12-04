@@ -23,6 +23,7 @@ import {
   Brand,
 } from './ui.jsx'
 import { ScanForm } from './scan.jsx'
+import { GitHubForm } from './github.jsx'
 import { Inbox } from './inbox.jsx'
 const date = (n) => new Date(n * 1000).toLocaleString()
 function useData(path, rev = 0) {
@@ -213,15 +214,47 @@ function WorkspaceBody({ ws, user, query, ai }) {
       </p>
       <div className="titleline">
         <h1>Repositories</h1>
-        <button className="btn gold" onClick={() => setShow(!show)}>
-          <Plus size={16} />
-          {show ? 'Close form' : 'Add repository'}
-        </button>
+        <div className="repoactions">
+          <button
+            className="btn"
+            onClick={() => setShow(show === 'local' ? false : 'local')}
+          >
+            <Plus size={16} />
+            {show === 'local' ? 'Close form' : 'Add repository'}
+          </button>
+          <button
+            className="btn gold"
+            onClick={() => setShow(show === 'github' ? false : 'github')}
+          >
+            <GitBranch size={16} />
+            {show === 'github' ? 'Close import' : 'Import from GitHub'}
+          </button>
+        </div>
       </div>
       <p className="lede">
-        Scan a local checkout and keep its review history here.
+        Import a GitHub repository or add a local checkout to keep its scan
+        history here.
       </p>
-      {show && (
+      {show === 'github' && (
+        <section className="panel importpanel">
+          <h2>Import from GitHub</h2>
+          <GitHubForm
+            save
+            onScan={async (report) => {
+              const saved = await api('/w/' + ws.id + '/import', {
+                ...report,
+                requestKey: crypto.randomUUID(),
+              })
+              location.assign(
+                link(ws.id, saved.project) +
+                  '&s=' +
+                  encodeURIComponent(saved.id)
+              )
+            }}
+          />
+        </section>
+      )}
+      {show === 'local' && (
         <form className="panel inlineform" onSubmit={add}>
           <label>
             Repository name
@@ -452,6 +485,8 @@ function Repository({ ws, repo, owner, ai, initialScan, initialFinding }) {
             Save the file count and finding locations to this team workspace.
           </p>
           <ScanForm
+            save
+            previous={state.data.source}
             onScan={async (r) => {
               const saved = await api(base + '/scans', {
                 ...r,
@@ -557,8 +592,8 @@ function Repository({ ws, repo, owner, ai, initialScan, initialFinding }) {
           <FileCode2 />
           <h2>No scans yet</h2>
           <p>
-            Select New scan to review a folder, a pasted file or the built-in
-            example.
+            Select New scan to import a GitHub repository, review local files or
+            try the built-in example.
           </p>
         </div>
       ) : (

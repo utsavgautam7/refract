@@ -20,6 +20,7 @@ import {
   supported,
   limits,
 } from '../shared/scanner.mjs'
+import { validSource } from '../shared/github.mjs'
 import { pages } from '../shared/pages.mjs'
 import { explain } from './ai.js'
 
@@ -44,7 +45,7 @@ app.use('*', async (c, next) => {
   c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
   c.header(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
   )
   if (c.req.path.startsWith('/api/')) c.header('Cache-Control', 'no-store')
 })
@@ -283,7 +284,12 @@ app.get(prefix, async (c) => {
     'SELECT created FROM tokens WHERE project=?',
     repo.id
   ).first()
-  return c.json({ repo, scans, token })
+  const source = await query(
+    c,
+    'SELECT g.slug,g.ref,g.commit_sha AS "commit",g.folder FROM github_sources g JOIN scans s ON s.id=g.scan WHERE s.project=? ORDER BY s.created DESC,s.rowid DESC LIMIT 1',
+    repo.id
+  ).first()
+  return c.json({ repo, scans, token, source })
 })
 app.post(prefix + '/delete', async (c) => {
   const repo = await project(c, true)
@@ -307,7 +313,7 @@ app.post(prefix + '/token/revoke', async (c) => {
   await query(c, 'DELETE FROM tokens WHERE project=?', repo.id).run()
   return c.json({ ok: true })
 })
-async function saveScan(c, repo, origin) {
+async function saveScan(c, repo, origin, ws) {
   const b = await c.req.json()
   if (
     !b ||
@@ -341,34 +347,85 @@ async function saveScan(c, repo, origin) {
   }
   if (new Set(findings.map((f) => f.path)).size > b.files)
     fail(400, 'The finding paths exceed the declared file count.')
-  await rate(c, 'scan', 120, 3600, repo.id)
+  const source = b.source
+  if (
+    (source !== undefined && (origin === 'CI' || !validSource(source))) ||
+    (ws && !source)
+  )
+    fail(400, 'Invalid GitHub source information.')
+  if (
+    source?.folder &&
+    findings.some((f) => !f.path.startsWith(source.folder + '/'))
+  )
+    fail(400, 'A finding is outside the selected folder.')
+  await rate(c, 'scan', 120, 3600, ws?.id || repo.id)
   const id = crypto.randomUUID()
-  await c.env.DB.batch([
+  const where = ws ? 'workspace=? AND name=?' : 'id=?'
+  const params = ws ? [ws.id, source.slug.toLowerCase()] : [repo.id]
+  const projectId = '(SELECT id FROM projects WHERE ' + where + ')'
+  const statements = []
+  if (ws)
+    statements.push(
+      query(
+        c,
+        'INSERT OR IGNORE INTO projects (id,workspace,name,created) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM projects WHERE workspace=?)<50',
+        crypto.randomUUID(),
+        ...params,
+        now(),
+        ws.id
+      )
+    )
+  statements.push(
     query(
       c,
-      'INSERT OR IGNORE INTO scans VALUES(?,?,?,?,?,?,?)',
+      'INSERT OR IGNORE INTO scans (id,project,request_key,created,files,origin,findings) SELECT ?,id,?,?,?,?,? FROM projects WHERE ' +
+        where,
       id,
-      repo.id,
       b.requestKey,
       now(),
       b.files,
-      origin,
-      JSON.stringify(findings)
+      source ? 'GitHub' : origin,
+      JSON.stringify(findings),
+      ...params
+    )
+  )
+  if (source)
+    statements.push(
+      query(
+        c,
+        'INSERT INTO github_sources (scan,slug,ref,commit_sha,folder) SELECT id,?,?,?,? FROM scans WHERE id=?',
+        source.slug,
+        source.ref,
+        source.commit,
+        source.folder,
+        id
+      )
+    )
+  statements.push(
+    query(
+      c,
+      'DELETE FROM scans WHERE id IN (SELECT id FROM scans WHERE project=' +
+        projectId +
+        ' ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 100)',
+      ...params
     ),
     query(
       c,
-      'DELETE FROM scans WHERE id IN (SELECT id FROM scans WHERE project=? ORDER BY created DESC,rowid DESC LIMIT -1 OFFSET 100)',
-      repo.id
-    ),
-  ])
-  const saved = await query(
-    c,
-    'SELECT id FROM scans WHERE project=? AND request_key=?',
-    repo.id,
-    b.requestKey
-  ).first()
-  return c.json({ id: saved.id }, saved.id === id ? 201 : 200)
+      'SELECT id,project FROM scans WHERE project=' +
+        projectId +
+        ' AND request_key=?',
+      ...params,
+      b.requestKey
+    )
+  )
+  const results = await c.env.DB.batch(statements)
+  const saved = results.at(-1).results[0]
+  if (!saved) fail(409, 'This workspace has reached its 50-repository limit.')
+  return c.json(saved, saved.id === id ? 201 : 200)
 }
+app.post('/api/w/:ws/import', async (c) =>
+  saveScan(c, null, 'Browser', (await workspace(c)).ws)
+)
 app.post(prefix + '/scans', async (c) =>
   saveScan(c, await project(c), 'Browser')
 )
@@ -406,9 +463,15 @@ app.get(prefix + '/scans/:scan', async (c) => {
       JSON.stringify(result.findings)
     )
   )
+  const source = await query(
+    c,
+    'SELECT slug,ref,commit_sha AS "commit",folder FROM github_sources WHERE scan=?',
+    result.id
+  ).first()
   const states = new Map(records.map((r) => [r.finding, r.status]))
   return c.json({
     ...result,
+    ...(source && { source }),
     findings: result.findings.map((f) => ({
       ...f,
       status: states.get(findingKey(f)) || 'Open',

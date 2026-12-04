@@ -3,7 +3,10 @@ export const pages = {
     'Code security for engineering teams',
     'Scan your repositories, review findings and track fixes in a shared security workspace.',
   ],
-  '/demo': ['Interactive scan', 'Run the RefractGen scanner in your browser.'],
+  '/demo': [
+    'Scan a GitHub repository',
+    'Import a GitHub repository by URL or scan local code in your browser. Review findings at the exact commit and line.',
+  ],
   '/docs': [
     'Documentation',
     'Learn how to scan a repository and publish reports from CI.',

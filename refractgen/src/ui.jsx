@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { byRule, levels, findingKey, statuses } from '../shared/scanner.mjs'
+import { sourceLink } from '../shared/github.mjs'
 export function Brand() {
   return (
     <a className="brand" href="/" aria-label="RefractGen home">
@@ -166,6 +167,17 @@ export function Workbench({
           <i /> Complete
         </span>
       </div>
+      {report.source && (
+        <div className="snapshot">
+          <GitBranch size={15} />
+          <a href={sourceLink(report.source)} target="_blank" rel="noreferrer">
+            {report.source.slug}
+            {report.source.folder && ' / ' + report.source.folder}
+          </a>
+          <span>{report.source.ref}</span>
+          <code>{report.source.commit.slice(0, 8)}</code>
+        </div>
+      )}
       <div className="benchbody">
         <div className="findings">
           <div className="panelhead">
@@ -229,6 +241,16 @@ export function Workbench({
                     {current.path}:{current.line}
                   </code>
                 </div>
+                {report.source && (
+                  <a
+                    className="sourceline"
+                    href={sourceLink(report.source, current)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View line on GitHub ↗
+                  </a>
+                )}
                 <p>{rule.reason}</p>
                 <h4>
                   <ShieldCheck size={16} /> Recommended fix
@@ -279,8 +301,16 @@ export function Workbench({
           ) : (
             <div className="empty">
               <ShieldCheck />
-              <h3>No findings in view</h3>
-              <p>Review the scan coverage before closing your review.</p>
+              <h3>
+                {report.findings.length
+                  ? 'No findings at this severity'
+                  : 'No rule matches'}
+              </h3>
+              <p>
+                {report.findings.length
+                  ? 'Choose another severity to review this scan.'
+                  : 'The eight built-in checks found no matching lines in the supported files scanned.'}
+              </p>
             </div>
           )}
         </div>

@@ -1,6 +1,5 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
-  Play,
   ScanLine,
   LockKeyhole,
   GitBranch,
@@ -31,17 +30,16 @@ export function Home() {
               in your code.
             </h1>
             <p className="lead">
-              Scan code on your device, pinpoint risky lines, and review fixes
-              with AI guidance in a shared team workspace.
+              Paste a GitHub link to scan your code. Open a finding at the exact
+              line, review the fix, and track the decision with your team.
             </p>
             <div className="actions">
-              <a className="btn gold" href="/register">
-                <ScanLine size={17} />
-                Create workspace
+              <a className="btn gold" href="/demo">
+                <GitBranch size={17} />
+                Scan a GitHub repo
               </a>
-              <a className="btn darkoutline" href="/demo">
-                <Play size={15} />
-                Run a sample scan
+              <a className="btn darkoutline" href="/register">
+                Create workspace
               </a>
             </div>
           </div>
@@ -93,13 +91,13 @@ export function Home() {
       </section>
       <section className="workflow">
         <div className="wrap">
-          <h2>From checkout to review.</h2>
+          <h2>From repository to review.</h2>
           <div className="three">
             {[
               [
                 FileCode2,
-                'Scan your checkout',
-                'Select a local repository folder or paste a source file. The scanner reads code on your device.',
+                'Choose a revision',
+                'Import a GitHub branch, tag or commit. Narrow the scan to one folder when several services share a repository.',
               ],
               [
                 ShieldCheck,
@@ -141,7 +139,7 @@ export function Home() {
               ],
               [
                 'Does my source code leave my device?',
-                'The browser and CLI read your files locally. Saving a report shares the file count, relative paths, line numbers and rule IDs with your workspace. You choose which teammates can access it.',
+                'The scanner runs on your device. GitHub imports download files directly from GitHub. Saved reports share finding locations and, for GitHub scans, the repository and revision with workspace members.',
               ],
               [
                 'What does the AI reviewer see?',
@@ -149,7 +147,7 @@ export function Home() {
               ],
               [
                 'Can we scan from a private repository?',
-                'Yes. Run the CLI in your own CI checkout with a repository-scoped token, or select a local folder in the browser. Both use the same rules.',
+                'Yes. Import a private GitHub repository using a token with Contents read access, scan a local folder, or run the CLI in your own CI checkout.',
               ],
               [
                 'What does a team workspace cost?',
@@ -170,6 +168,10 @@ export function Home() {
 export function Demo() {
   const [report, setReport] = useState(sample),
     [run, setRun] = useState(0)
+  const resultHeading = useRef(null)
+  useEffect(() => {
+    if (run) resultHeading.current?.focus()
+  }, [run])
   return (
     <main className="light page">
       <div className="wrap">
@@ -178,18 +180,20 @@ export function Demo() {
         </p>
         <h1>Run a code review.</h1>
         <p className="lede">
-          Try the example, paste a file, or scan a local checkout. This public
-          scanner keeps source and results in your browser.
+          Import a repository and review findings against a specific commit. You
+          can also scan a local folder or paste a file. Results stay in this
+          browser unless you export them.
         </p>
         <ScanForm
-          initial="sample"
           onScan={(r) => {
             setReport(r)
             setRun(run + 1)
           }}
         />
         <div className="resulttitle">
-          <h2>{run ? 'Scan results' : 'Sample scan results'}</h2>
+          <h2 ref={resultHeading} tabIndex={-1}>
+            {run ? 'Scan results' : 'Sample scan results'}
+          </h2>
           <button className="btn small" onClick={() => exportReport(report)}>
             <Download size={15} />
             Export JSON
@@ -198,7 +202,9 @@ export function Demo() {
         <Workbench
           key={run}
           report={report}
-          repository={run ? 'Local scan' : 'sample-service'}
+          repository={
+            report.source?.slug || (run ? 'Browser scan' : 'sample-service')
+          }
         />
         <p>
           <a className="textlink" href="/register">

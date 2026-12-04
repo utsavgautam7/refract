@@ -87,6 +87,57 @@ test(
         (await call(w + '/findings', undefined, other.cookie)).status,
         404
       )
+      const fromGit = {
+        ...report,
+        requestKey: randomUUID(),
+        source: {
+          slug: 'example/repo',
+          ref: 'main',
+          commit: 'a'.repeat(40),
+          folder: 'src',
+        },
+      }
+      assert.equal(
+        (await call(w + '/import', fromGit, other.cookie)).status,
+        404
+      )
+      assert.equal(
+        (
+          await call(
+            w + '/import',
+            { ...fromGit, source: { ...fromGit.source, folder: 'elsewhere' } },
+            owner.cookie
+          )
+        ).status,
+        400
+      )
+      const imported = await call(w + '/import', fromGit, owner.cookie)
+      assert.equal(imported.status, 201, JSON.stringify(imported.data))
+      const again = await call(w + '/import', fromGit, owner.cookie)
+      assert.equal(again.status, 200)
+      assert.deepEqual(imported.data, again.data)
+      const importedPath = w + '/p/' + imported.data.project
+      const saved = await call(
+        importedPath + '/scans/' + imported.data.id,
+        undefined,
+        owner.cookie
+      )
+      assert.equal(saved.data.origin, 'GitHub')
+      assert.deepEqual(saved.data.source, fromGit.source)
+      assert.deepEqual(
+        (await call(importedPath, undefined, owner.cookie)).data.source,
+        fromGit.source
+      )
+      assert.equal(
+        (
+          await call(
+            w + '/import',
+            { ...fromGit, requestKey: randomUUID() },
+            owner.cookie
+          )
+        ).data.project,
+        imported.data.project
+      )
       const i = await call(w + '/invites', {}, owner.cookie)
       assert.equal(i.status, 201)
       assert.equal(

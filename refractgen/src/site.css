@@ -1677,3 +1677,113 @@ pre {
     margin-left: 0;
   }
 }
+
+.githubform fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.githubform .urlfield {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #a6ada5;
+  border-radius: 6px;
+  padding: 0 12px;
+  margin-top: 6px;
+  background: white;
+}
+.githubform .urlfield:focus-within {
+  outline: 2px solid #a36820;
+  outline-offset: 1px;
+}
+.githubform .urlfield input {
+  border: 0;
+  background: transparent;
+  padding-left: 0;
+  min-width: 0;
+  margin: 0;
+}
+.githubform .urlfield input:focus {
+  outline: 0;
+}
+.githubform .muted {
+  font-size: 0.87rem;
+  margin: 9px 0 14px;
+}
+.githubform details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 16px 0;
+}
+.githubform summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.gitoptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 16px 0;
+}
+.githubform .gitoptions label {
+  margin: 0;
+}
+.gitactions,
+.repoactions,
+.snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.gitactions span {
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+.snapshot {
+  background: #f5f6f1;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.snapshot a,
+.sourceline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.snapshot code {
+  font-size: 0.8rem;
+}
+.sourceline {
+  display: inline-block;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.scanform > form > .btn {
+  margin-top: 17px;
+}
+@media (max-width: 600px) {
+  .gitoptions {
+    grid-template-columns: 1fr;
+  }
+  .snapshot {
+    gap: 7px;
+  }
+  .repoactions {
+    gap: 8px;
+  }
+}
+
+.titleline h1,
+.rows b,
+.benchbar strong {
+  overflow-wrap: anywhere;
+}
+.resulttitle h2 {
+  scroll-margin-top: 12px;
+}

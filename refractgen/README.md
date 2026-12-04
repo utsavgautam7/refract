@@ -1,6 +1,6 @@
 # RefractGen
 
-A B2B code security workspace for Refractgen AI Pvt. Ltd., Nepal. The browser and Node CLI scan authorized local files. The Cloudflare Worker stores finding locations in D1 and accepts repository-scoped CI reports. Optional Groq review notes use fixed rule descriptions.
+A B2B code security workspace for Refractgen AI Pvt. Ltd., Nepal. The browser scans authorized GitHub repositories by URL, local folders and pasted files. The Node CLI scans local checkouts. The Cloudflare Worker stores finding locations in D1 and accepts repository-scoped CI reports. Optional Groq review notes use fixed rule descriptions.
 
 ## Run locally
 
@@ -37,6 +37,8 @@ For secret rotation, run npx wrangler secret put GROQ_API_KEY and enter a single
 Download /downloads/refractgen-scan.mjs from the running app. Run node refractgen-scan.mjs ./src with Node 22 or newer. Set REFRACTGEN_TOKEN in your CI secret store to publish. Its default endpoint is https://refractgen.tech. Set REFRACTGEN_URL to target your own deployment. A scan with no token writes JSON to stdout.
 
 ## Product behavior
+
+GitHub imports resolve a branch, tag or commit, download supported files directly in the browser and link findings to the scanned revision. Public imports use GitHub’s anonymous API quota. Private imports use a user-provided Contents read token sent only to api.github.com. A workspace import saves the first report and the selected source together.
 
 The Findings view searches the latest scan in each repository by rule, file path and repository, with severity and review-state filters. Selecting a result opens its exact scan and finding.
 

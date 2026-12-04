@@ -39,6 +39,10 @@ const policy = [
     'The browser and command-line scanners read the files you select on your device. A saved report sends the number of scanned files and each finding’s relative file path, rule identifier and line number. We store this metadata with the repository name, timestamps, scan origin and review decisions. File paths and repository names can contain personal or confidential information. The public scanner keeps reports in memory unless you choose to download them.',
   ],
   [
+    'GitHub imports',
+    'When you import a repository, your browser contacts GitHub to resolve the revision and download supported files. GitHub receives the file requests, connection information and any token you enter. The token is kept in the import form and sent only to the GitHub API. RefractGen receives the repository identifier, branch or tag, commit hash and selected folder when you save a report to a workspace. Source text and GitHub tokens are excluded from saved reports.',
+  ],
+  [
     'Optional AI review',
     'When you request an AI review note, our server sends the selected rule’s standard title, explanation and remediation guidance to Groq for inference. The request excludes source text, file paths, account identity and repository names. The note is displayed for your review. RefractGen does not store the generated note in your workspace database.',
   ],
@@ -116,7 +120,7 @@ const info = {
     [
       [
         'Source processing',
-        'The scanner reads your selected checkout in the browser or Node.js process. Only file counts, relative paths, line numbers and rule identifiers reach the report API. Source files and matching lines stay on your machine.',
+        'The scanner reads your selected checkout in the browser or Node.js process. Saved reports contain file counts, relative paths, line numbers and rule identifiers. GitHub imports add the repository, revision and folder. Your browser downloads source directly from GitHub and evaluates it on your device. Private access tokens go directly to the GitHub API.',
       ],
       [
         'Access and credentials',
@@ -144,7 +148,7 @@ const info = {
     [
       [
         'What we build',
-        'RefractGen gives software teams a shared place to review code security findings. A developer scans a local checkout, follows a finding to its file and line, and records the team’s decision. The same scanner can publish a report from CI.',
+        'RefractGen gives software teams a shared place to review code security findings. A developer imports a GitHub repository or scans a local checkout, follows a finding to its file and line, and records the team’s decision. The same scanner can publish a report from CI.',
       ],
       [
         'Where we work',
@@ -260,12 +264,27 @@ export function Docs() {
       </>,
     ],
     [
+      'Import a GitHub repository',
+      <>
+        Choose GitHub in the <a href="/demo">scanner</a> and paste a repository
+        or GitHub folder link. Under Scan options, enter a branch, tag, commit
+        hash or folder such as <code>services/api</code>. The default is the
+        current tip of the default branch. For a private repository, supply a
+        fine-grained token with Contents read access to that repository. Your
+        browser downloads regular supported files from GitHub. Symbolic links,
+        submodules, dependencies and generated outputs are skipped. A partial
+        tree or a selection over the scan limits produces an error. Each finding
+        links to the file at the scanned commit.
+      </>,
+    ],
+    [
       'Save and review reports',
       <>
-        Create a workspace, add a repository by name, then run a scan inside
-        that repository. The name groups reports from the same codebase. Triage
-        a finding as Open, In review, Resolved or Accepted risk. Status is
-        shared across scans for the same rule, path and line. If code moves,
+        In a workspace, choose Import from GitHub to save the first scan or add
+        a repository by name for a local checkout. New scan lets you scan the
+        same source again. The name groups reports from the same codebase.
+        Triage a finding as Open, In review, Resolved or Accepted risk. Status
+        is shared across scans for the same rule, path and line. If code moves,
         review the new location. Export any retained report as JSON.
       </>,
     ],
