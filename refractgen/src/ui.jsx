@@ -78,7 +78,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footbase">
-        © 2026 RefractGen AI Pvt. Ltd.<span>Nepal</span>
+        © 2026 Refractgen AI Pvt. Ltd.<span>Nepal</span>
       </div>
     </footer>
   )
@@ -122,8 +122,9 @@ export function Workbench({
   onStatus,
   onExplain,
   compact = false,
+  initialIndex = 0,
 }) {
-  const [selected, set] = useState(0),
+  const [selected, set] = useState(initialIndex),
     [filter, setFilter] = useState('All'),
     [note, setNote] = useState(''),
     [wait, setWait] = useState(false),

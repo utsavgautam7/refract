@@ -23,7 +23,7 @@ import {
   Brand,
 } from './ui.jsx'
 import { ScanForm } from './scan.jsx'
-import { byRule } from '../shared/scanner.mjs'
+import { Inbox } from './inbox.jsx'
 const date = (n) => new Date(n * 1000).toLocaleString()
 function useData(path, rev = 0) {
   const [state, set] = useState({ path, loading: true })
@@ -126,6 +126,7 @@ export function Workspace() {
           <div className="sideitems">
             {[
               [FolderGit2, 'Repositories', ''],
+              [ScanLine, 'Findings', 'findings'],
               [Users, 'Team', 'team'],
               [Settings, 'Account', 'account'],
             ].map(([Icon, title, v]) => (
@@ -184,10 +185,18 @@ function WorkspaceBody({ ws, user, query, ai }) {
     refresh = () => setRev((n) => n + 1),
     view = query.get('view'),
     repo = query.get('p')
+  if (view === 'findings') return <Inbox ws={ws} />
   if (view === 'team')
     return <Team {...{ ws, members, invitations, owner, refresh }} />
   if (view === 'account') return <Account user={user} />
-  if (repo) return <Repository {...{ ws, repo, owner, ai }} />
+  if (repo)
+    return (
+      <Repository
+        {...{ ws, repo, owner, ai }}
+        initialScan={query.get('s')}
+        initialFinding={Number(query.get('f')) || 0}
+      />
+    )
   async function add(e) {
     e.preventDefault()
     const name = new FormData(e.currentTarget).get('name')
@@ -393,10 +402,10 @@ function Account({ user }) {
     </>
   )
 }
-function Repository({ ws, repo, owner, ai }) {
+function Repository({ ws, repo, owner, ai, initialScan, initialFinding }) {
   const base = '/w/' + ws.id + '/p/' + repo,
     [rev, revise] = useState(0),
-    [selected, select] = useState(''),
+    [selected, select] = useState(initialScan || ''),
     [tab, setTab] = useState('reports'),
     [token, setToken] = useState(''),
     a = useAction()
@@ -584,6 +593,7 @@ function Repository({ ws, repo, owner, ai }) {
           {scan.data ? (
             <Workbench
               key={id}
+              initialIndex={id === initialScan ? initialFinding : 0}
               report={scan.data}
               repository={name}
               onStatus={async (index, status) => {

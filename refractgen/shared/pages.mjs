@@ -15,7 +15,7 @@ export const pages = {
   ],
   '/company': [
     'Company',
-    'RefractGen AI Pvt. Ltd. builds code security tools for software teams.',
+    'Refractgen AI Pvt. Ltd. builds code security tools for software teams.',
   ],
   '/contact': ['Contact', 'Contact the RefractGen team in Nepal.'],
   '/privacy': [

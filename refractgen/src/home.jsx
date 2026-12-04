@@ -31,8 +31,8 @@ export function Home() {
               in your code.
             </h1>
             <p className="lead">
-              Scan your repository, trace security findings to the line, and
-              give your team a clear fix to review.
+              Scan code on your device, pinpoint risky lines, and review fixes
+              with AI guidance in a shared team workspace.
             </p>
             <div className="actions">
               <a className="btn gold" href="/register">
@@ -122,6 +122,46 @@ export function Home() {
           <a className="textlink" href="/docs">
             Read the scanner documentation
           </a>
+        </div>
+      </section>
+      <section className="homefaq">
+        <div className="wrap faqgrid">
+          <div>
+            <h2>Before your first scan.</h2>
+            <p>How scanning, AI review and team access work in practice.</p>
+            <a className="textlink" href="/security">
+              Read about data handling
+            </a>
+          </div>
+          <div>
+            {[
+              [
+                'What can the scanner find?',
+                'Eight built-in checks cover exposed credentials, disabled TLS verification, direct HTML assignment, unsafe parsing, interpolated SQL, debug settings and container privileges. Every match links to a file and line for a developer to verify.',
+              ],
+              [
+                'Does my source code leave my device?',
+                'The browser and CLI read your files locally. Saving a report shares the file count, relative paths, line numbers and rule IDs with your workspace. You choose which teammates can access it.',
+              ],
+              [
+                'What does the AI reviewer see?',
+                'When you request a review note, Groq receives the selected rule’s standard description and remediation guidance. Your source files, paths and repository name stay out of the model request.',
+              ],
+              [
+                'Can we scan from a private repository?',
+                'Yes. Run the CLI in your own CI checkout with a repository-scoped token, or select a local folder in the browser. Both use the same rules.',
+              ],
+              [
+                'What does a team workspace cost?',
+                'The hosted workspace is free during early access. It includes up to 50 repositories per workspace and the latest 100 scans per repository. No payment card is required.',
+              ],
+            ].map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </>

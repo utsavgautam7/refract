@@ -28,7 +28,7 @@ function Email({ subject, children }) {
 const policy = [
   [
     'Who operates the service',
-    'RefractGen AI Pvt. Ltd., Nepal, operates refractgen.tech. This policy covers the public scanner, team workspaces, command-line report publishing and support correspondence. Contact support@refractgen.tech with a question or request about personal information.',
+    'Refractgen AI Pvt. Ltd., Nepal, operates refractgen.tech. This policy covers the public scanner, team workspaces, command-line report publishing and support correspondence. Contact support@refractgen.tech with a question or request about personal information.',
   ],
   [
     'Accounts and team access',
@@ -66,7 +66,7 @@ const policy = [
 const terms = [
   [
     'Agreement and authority',
-    'These terms govern use of RefractGen by you and, when you act on its behalf, your organization. The provider is RefractGen AI Pvt. Ltd., Nepal. By creating an account or using the service you agree to these terms. You must be at least 18 and have authority to bind an organization when accepting on its behalf.',
+    'These terms govern use of RefractGen by you and, when you act on its behalf, your organization. The provider is Refractgen AI Pvt. Ltd., Nepal. By creating an account or using the service you agree to these terms. You must be at least 18 and have authority to bind an organization when accepting on its behalf.',
   ],
   [
     'Access and account security',
@@ -148,7 +148,7 @@ const info = {
       ],
       [
         'Where we work',
-        'RefractGen AI Pvt. Ltd. operates from Nepal. Our product is designed for engineering teams that want to keep source on their own devices while collaborating on security reviews.',
+        'Refractgen AI Pvt. Ltd. operates from Nepal. Our product is designed for engineering teams that want to keep source on their own devices while collaborating on security reviews.',
       ],
       [
         'Reach the team',
@@ -162,7 +162,7 @@ const info = {
   '/contact': [
     LifeBuoy,
     'Contact our team',
-    'Reach RefractGen AI Pvt. Ltd. in Nepal.',
+    'Reach Refractgen AI Pvt. Ltd. in Nepal.',
     [
       [
         'Product and support',

@@ -25,7 +25,19 @@ import { explain } from './ai.js'
 
 const app = new Hono()
 app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+  if (url.hostname === 'www.refractgen.tech') {
+    url.hostname = 'refractgen.tech'
+    url.protocol = 'https:'
+    return c.redirect(url.toString(), 308)
+  }
+  if (!isLocal && url.protocol === 'http:') {
+    url.protocol = 'https:'
+    return c.redirect(url.toString(), 308)
+  }
   await next()
+  if (!isLocal) c.header('Strict-Transport-Security', 'max-age=31536000')
   c.header('X-Content-Type-Options', 'nosniff')
   c.header('Referrer-Policy', 'no-referrer')
   c.header('X-Frame-Options', 'DENY')
@@ -91,7 +103,7 @@ app.get('/api/me', async (c) => {
   return c.json({ user, workspaces, ai: !!c.env.GROQ_API_KEY })
 })
 app.get('/api/w/:ws', async (c) => {
-  const { ws } = await workspace(c)
+  const { ws, user } = await workspace(c)
   const projects = await rows(
     query(
       c,
@@ -118,8 +130,61 @@ app.get('/api/w/:ws', async (c) => {
     workspace: ws,
     projects,
     members,
-    invitations: ws.owner === (await who(c)).id ? invitations : [],
+    invitations: ws.owner === user.id ? invitations : [],
   })
+})
+app.get('/api/w/:ws/findings', async (c) => {
+  const { ws } = await workspace(c)
+  const search = (c.req.query('q') || '').trim().toLowerCase()
+  const status = c.req.query('status') || ''
+  const severity = c.req.query('severity') || ''
+  const page = Number(c.req.query('page') || 0)
+  if (
+    search.length > 120 ||
+    (status && !statuses.includes(status)) ||
+    (severity && !['Critical', 'High', 'Medium'].includes(severity)) ||
+    !Number.isInteger(page) ||
+    page < 0 ||
+    page > 400
+  )
+    fail(400, 'Use valid finding filters.')
+  const ruleInfo = Object.values(byRule).map(({ id, title, severity }) => ({
+    id,
+    title,
+    severity,
+  }))
+  const sql = `WITH findings AS (
+      SELECT p.id AS project, p.name AS repository, s.id AS scan, f.key AS idx,
+             f.value->>'$.rule' AS rule, f.value->>'$.path' AS path, f.value->>'$.line' AS line,
+             COALESCE(t.status, 'Open') AS status, r.value->>'$.title' AS title,
+             r.value->>'$.severity' AS severity
+      FROM projects p JOIN scans s ON s.id=(
+        SELECT recent.id FROM scans recent WHERE recent.project=p.id ORDER BY recent.created DESC,recent.rowid DESC LIMIT 1
+      )
+      JOIN json_each(s.findings) f
+      JOIN json_each(?) r ON r.value->>'$.id'=f.value->>'$.rule'
+      LEFT JOIN triage t ON t.project=p.id AND t.finding=json_array(f.value->>'$.rule',f.value->>'$.path',f.value->>'$.line')
+      WHERE p.workspace=?
+    ) SELECT project,repository,scan,idx,rule,path,line,status,COUNT(*) OVER() AS total FROM findings
+    WHERE (?='' OR status=?) AND (?='' OR severity=?)
+      AND instr(lower(repository||' '||path||' '||rule||' '||title),?)>0
+    ORDER BY CASE severity WHEN 'Critical' THEN 0 WHEN 'High' THEN 1 ELSE 2 END,repository,path,line,idx
+    LIMIT 25 OFFSET ?`
+  const items = await rows(
+    query(
+      c,
+      sql,
+      JSON.stringify(ruleInfo),
+      ws.id,
+      status,
+      status,
+      severity,
+      severity,
+      search,
+      page * 25
+    )
+  )
+  return c.json({ items, total: items[0]?.total || 0 })
 })
 app.post('/api/w/:ws/projects', async (c) => {
   const { ws } = await workspace(c),

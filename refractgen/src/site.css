@@ -1554,3 +1554,126 @@ pre {
     transition: none !important;
   }
 }
+
+.homefaq {
+  background: #efefec;
+  border-top: 1px solid var(--line);
+  padding: 72px 0;
+}
+.faqgrid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.2fr;
+  gap: 9%;
+}
+.faqgrid > div > p {
+  margin: 16px 0;
+  color: var(--soft);
+  max-width: 350px;
+}
+.faqgrid details {
+  border-top: 1px solid #c7cbc5;
+  padding: 15px 0;
+}
+.faqgrid details:last-child {
+  border-bottom: 1px solid #c7cbc5;
+}
+.faqgrid summary {
+  font-weight: 570;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.faqgrid summary::-webkit-details-marker {
+  display: none;
+}
+.faqgrid summary:after {
+  content: '+';
+  font: 1.2rem var(--mono);
+}
+.faqgrid details[open] summary:after {
+  content: '−';
+}
+.faqgrid details p {
+  margin-top: 12px;
+  font-size: 0.94rem;
+  color: var(--soft);
+}
+.inboxfilters {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.inboxfilters label {
+  min-width: 135px;
+  flex: 1;
+}
+.inboxfilters label:first-child {
+  flex: 2;
+}
+.inboxfilters label + label {
+  margin: 0;
+}
+.inboxrows {
+  margin: 10px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.inboxrows a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.inboxrows a:last-child {
+  border: 0;
+}
+.inboxrows a:hover {
+  background: #f3f3ee;
+}
+.inboxrows a > div {
+  min-width: 0;
+}
+.inboxrows small {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 0.76rem/1.5 var(--mono);
+  color: var(--soft);
+  margin-top: 4px;
+}
+.inboxstatus {
+  margin-left: auto;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@media (max-width: 760px) {
+  .homefaq {
+    padding: 44px 0;
+  }
+  .faqgrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .inboxrows a {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .inboxrows a > div {
+    flex: 1;
+    min-width: 65%;
+  }
+  .inboxstatus {
+    margin-left: 0;
+  }
+}

@@ -3,6 +3,11 @@
   "name": "refractgen",
   "main": "worker/index.js",
   "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "refractgen.tech/*", "zone_name": "refractgen.tech" },
+    { "pattern": "www.refractgen.tech/*", "zone_name": "refractgen.tech" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -13,6 +18,7 @@
     {
       "binding": "DB",
       "database_name": "refractgen",
+      "database_id": "87eddcc2-aa67-46c7-b15c-78600a4b8622",
       "migrations_dir": "migrations",
     },
   ],

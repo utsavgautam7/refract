@@ -1,4 +1,10 @@
-# SecurAI
+# RefractGen
+
+The repository security product lives in [refractgen/](refractgen/). Its Cloudflare Worker, browser application, local scanner, database migrations and deployment instructions are in that directory.
+
+[Live application](https://refractgen.tech) · [Developer documentation](https://refractgen.tech/docs)
+
+## Existing SecurAI application
 
 One idea, every channel. SecurAI, a product of Secur AI Pvt. Ltd., is an AI content repurposing SaaS. Paste a
 blog post, transcript, or rough idea, pick a target channel and tone, and get

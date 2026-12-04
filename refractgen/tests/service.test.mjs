@@ -74,6 +74,19 @@ test(
         (await call(scan, undefined, owner.cookie)).data.findings[0].status,
         'In review'
       )
+      const inbox = await call(
+        w + '/findings?severity=High&status=In%20review&q=tls',
+        undefined,
+        owner.cookie
+      )
+      assert.equal(inbox.status, 200)
+      assert.equal(inbox.data.total, 1)
+      assert.equal(inbox.data.items[0].scan, s.data.id)
+      assert.equal(inbox.data.items[0].idx, 0)
+      assert.equal(
+        (await call(w + '/findings', undefined, other.cookie)).status,
+        404
+      )
       const i = await call(w + '/invites', {}, owner.cookie)
       assert.equal(i.status, 201)
       assert.equal(
