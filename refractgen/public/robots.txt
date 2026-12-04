@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /app
+Disallow: /join
+Sitemap: https://refractgen.tech/sitemap.xml
