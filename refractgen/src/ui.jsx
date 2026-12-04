@@ -127,6 +127,7 @@ export function Workbench({
   const [selected, set] = useState(initialIndex),
     [filter, setFilter] = useState('All'),
     [note, setNote] = useState(''),
+    [saved, setSaved] = useState(''),
     [wait, setWait] = useState(false),
     [error, setError] = useState('')
   const list = report.findings
@@ -138,6 +139,7 @@ export function Workbench({
   function select(i) {
     set(i)
     setNote('')
+    setSaved('')
     setError('')
   }
   async function action(fn) {
@@ -238,9 +240,14 @@ export function Workbench({
                     <select
                       value={current.status || 'Open'}
                       disabled={wait}
-                      onChange={(e) =>
-                        action(() => onStatus(active.i, e.target.value))
-                      }
+                      onChange={(e) => {
+                        const status = e.target.value
+                        setSaved('')
+                        action(async () => {
+                          await onStatus(active.i, status)
+                          setSaved('Saved as ' + status + '.')
+                        })
+                      }}
                     >
                       {statuses.map((s) => (
                         <option key={s}>{s}</option>
@@ -248,6 +255,7 @@ export function Workbench({
                     </select>
                   </label>
                 )}
+                {saved && <p role="status">{saved}</p>}
                 {onExplain && (
                   <button
                     className="btn small"
@@ -293,13 +301,14 @@ export function Workbench({
     </div>
   )
 }
-export async function api(path, body) {
+export async function api(path, body, { keepalive = false } = {}) {
   const res = await fetch(
     '/api' + path,
     body === undefined
       ? { credentials: 'same-origin' }
       : {
           method: 'POST',
+          keepalive,
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
           body: JSON.stringify(body),

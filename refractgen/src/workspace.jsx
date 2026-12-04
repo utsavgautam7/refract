@@ -597,7 +597,11 @@ function Repository({ ws, repo, owner, ai, initialScan, initialFinding }) {
               report={scan.data}
               repository={name}
               onStatus={async (index, status) => {
-                await api(base + '/scans/' + id + '/status', { index, status })
+                await api(
+                  base + '/scans/' + id + '/status',
+                  { index, status },
+                  { keepalive: true }
+                )
                 refresh()
               }}
               onExplain={
